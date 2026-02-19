@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body>
+<h1>JS Exercise 2</h1>
+
+<label>First Name:</label>
+<input type="text" id="first"><br><br>
+
+<label>Middle Name:</label>
+<input type="text" id="middle"><br><br>
+
+<label>Last Name:</label>
+<input type="text" id="last"><br><br>
+
+<button onclick="generate()">Generate Fullname</button>
+<button onclick="clearEntries()">Clear Entries</button>
+
+<p>Full Name:</p>
+<p id="fullname" style="font-weight:bold;"></p>
+
+<script>
+function generate() {
+    let first = document.getElementById("first").value.trim();
+    let middle = document.getElementById("middle").value.trim();
+    let last = document.getElementById("last").value.trim();
+
+    let full = first + " " + middle + " " + last;
+    document.getElementById("fullname").textContent = full.trim();
+}
+
+function clearEntries() {
+    document.getElementById("first").value = "";
+    document.getElementById("middle").value = "";
+    document.getElementById("last").value = "";
+    document.getElementById("fullname").textContent = "";
+}
+</script>
+</body>
+</html>

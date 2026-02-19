@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JS Exercise 3</title>
+</head>
+<body>
+
+<h1>JS Exercise 3</h1>
+
+<label>Enter a Number:</label>
+<input type="number" id="number"><br><br>
+
+<button onclick="insertNumber()">Insert</button>
+<button onclick="deleteAll()">Delete All</button>
+
+<h3>Numbers:</h3>
+<div id="numbersList"></div>
+
+<p>Sum: <span id="sum" style="color:blue;"></span></p>
+<p>Highest: <span id="highest" style="color:green;"></span></p>
+<p>Lowest: <span id="lowest" style="color:red;"></span></p>
+
+<script>
+let numbers = [];
+
+function insertNumber() {
+    let value = parseFloat(document.getElementById("number").value);
+    if (isNaN(value)) {
+        alert("Please enter a valid number.");
+        return;
+    }
+
+    numbers.push(value);
+    document.getElementById("number").value = "";
+    displayNumbers();
+}
+
+function displayNumbers() {
+    let list = document.getElementById("numbersList");
+    list.innerHTML = numbers.join("<br>");
+
+    let sum = numbers.reduce((a, b) => a + b, 0);
+    let highest = Math.max(...numbers);
+    let lowest = Math.min(...numbers);
+
+    document.getElementById("sum").textContent = sum;
+    document.getElementById("highest").textContent = highest;
+    document.getElementById("lowest").textContent = lowest;
+}
+
+function deleteAll() {
+    numbers = [];
+    document.getElementById("numbersList").innerHTML = "";
+    document.getElementById("sum").textContent = "";
+    document.getElementById("highest").textContent = "";
+    document.getElementById("lowest").textContent = "";
+}
+</script>
+
+</body>
+</html>
